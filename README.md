@@ -11,7 +11,7 @@ via GitHub Pages. Static HTML (no build step).
 - `.well-known/security.txt` — security contact (RFC 9116), points to `security@tdb.asvanlabs.com` and the docs' Security & updates page; **renew `Expires` before 2027-11-13**
 - **Design (from 2026-12-11):** light, with the Asvan Labs brand layer shared with asvanlabs.com and the docs: blue
   `#2563EB` / hover `#1D4ED8`, Geist (text and headings, 600) and JetBrains Mono served from `fonts/` (OFL), section labels
-  in teal monospace capitals (`--progress-ink`, `#0F766E`). No Google Fonts. `og.png` still has the earlier serif and indigo.
+  in teal monospace capitals (`--progress-ink`, `#0F766E`). No Google Fonts; `og.png` is in the same style (re-rendered 2026-12-11).
 - `fonts/` — Latin subsets of Geist and JetBrains Mono, copied from `asvanlabs-site/fonts/`.
 - `og.png` — the social card (1200×630; the docs carry the same file as `docs/assets/og.png`), rendered from `brand/og.html` with Playwright at 1200×630, scale 1 (recipe: `tdb-internal/docs/decisions/handover-2026-11-11.md`); edit the HTML, never the PNG; `media/` — the 60-second tour video (`tour.webm`, `tour.mp4`, `tour-poster.jpg`), recorded on the community 0.18.4 image with `tdb-internal/scripts/record_demo/record_demo.sh <version>`; re-record it, never edit the files, and update the caption in `index.html`
 
