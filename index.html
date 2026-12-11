@@ -20,12 +20,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://tdb.asvanlabs.com/og.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231E3A8A'/%3E%3Cstop offset='.6' stop-color='%232563EB'/%3E%3Cstop offset='1' stop-color='%236366F1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='url%28%23f%29'/%3E%3Cg fill='none' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 28Q24 7 38 28' stroke='%23FFFFFF'/%3E%3Cpath d='M14 28v9M34 28v9' stroke='%23FFFFFF'/%3E%3Cpath d='M7.5 28h33' stroke='%232DD4BF'/%3E%3C/g%3E%3C/svg%3E">
 
   <style>
+    @font-face { font-family: "Geist"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/geist-latin.woff2) format("woff2"); }
+    @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(/fonts/jetbrains-mono-latin.woff2) format("woff2"); }
     :root {
       --bg:          #FFFFFF;
       --bg-soft:     #F8FAFC;
@@ -35,15 +35,16 @@
       --text:        #0F172A;
       --text-dim:    #475569;
       --text-faint:  #64748B;
-      --accent:      #4F46E5;
-      --accent-hi:   #4338CA;
-      --accent-dim:  rgba(79,70,229,.08);
+      --accent:      #2563EB;
+      --progress-ink: #0F766E;
+      --accent-hi:   #1D4ED8;
+      --accent-dim:  rgba(37,99,235,.08);
       --green:       #15803D;
       --amber:       #B45309;
       --radius:      14px;
       --shadow:      0 1px 2px rgba(15,23,42,.04), 0 12px 32px -12px rgba(15,23,42,.12);
       --maxw:        1320px;
-      --serif:       "Source Serif 4", Georgia, "Times New Roman", serif;
+      --serif:       "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
       --mono:        "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     * { box-sizing: border-box; }
@@ -54,7 +55,7 @@
     }
     body {
       margin: 0; background: var(--bg); color: var(--text);
-      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
       font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
     }
     a { color: var(--accent); text-decoration: none; }
@@ -82,7 +83,7 @@
     .announce { background: var(--text); color: #E2E8F0; font-size: .88rem; }
     .announce .wrap { display: flex; align-items: center; justify-content: center; gap: 12px; padding-top: 9px; padding-bottom: 9px; position: relative; }
     .announce a { color: #fff; font-weight: 600; }
-    .announce a:hover { color: #C7D2FE; }
+    .announce a:hover { color: #BFDBFE; }
     .announce .new { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: var(--accent); color: #fff; padding: 2px 8px; border-radius: 99px; }
     .announce button { position: absolute; right: clamp(8px, 3vw, 32px); background: none; border: 0; color: #94A3B8; font-size: 1.2rem; cursor: pointer; line-height: 1; padding: 4px 8px; }
     .announce button:hover { color: #fff; }
@@ -129,14 +130,14 @@
 
     /* ---------- hero ---------- */
     .hero { position: relative; padding: clamp(48px, 7vw, 96px) 0 56px; overflow: hidden;
-      background: radial-gradient(900px 480px at 85% 10%, rgba(79,70,229,.09), transparent 70%), linear-gradient(180deg, var(--bg-soft), var(--bg) 70%); }
+      background: radial-gradient(900px 480px at 85% 10%, rgba(37,99,235,.09), transparent 70%), linear-gradient(180deg, var(--bg-soft), var(--bg) 70%); }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
     @media (max-width: 1000px) { .hero-grid { grid-template-columns: 1fr; } }
     .eyebrow { display: inline-flex; align-items: center; gap: 9px; border: 1px solid var(--line-strong); background: var(--bg);
       border-radius: 999px; padding: 5px 14px 5px 10px; font-size: .84rem; color: var(--text-dim); margin-bottom: 24px; }
     .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex: none; }
     .eyebrow strong { color: var(--text); font-weight: 600; }
-    h1, h2, .serif { font-family: var(--serif); font-weight: 700; letter-spacing: -.015em; }
+    h1, h2, .serif { font-family: var(--serif); font-weight: 600; letter-spacing: -.02em; }
     h1 { font-size: clamp(2.5rem, 5.4vw, 4.1rem); line-height: 1.04; margin: 0 0 22px; max-width: 16ch; }
     h1 em { font-style: normal; color: var(--accent); }
     .lede { font-size: clamp(1.04rem, 1.6vw, 1.2rem); color: var(--text-dim); max-width: 58ch; margin: 0 0 32px; }
@@ -144,7 +145,7 @@
     .cta-note { color: var(--text-faint); font-size: .9rem; margin: 18px 0 0; }
 
     /* ---------- live request card ---------- */
-    .demo { margin: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--bg); box-shadow: 0 30px 70px -30px rgba(79,70,229,.35), var(--shadow);
+    .demo { margin: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--bg); box-shadow: 0 30px 70px -30px rgba(37,99,235,.35), var(--shadow);
       padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
     .demo-head { display: flex; align-items: center; justify-content: space-between; font-size: .74rem; color: var(--text-faint);
       text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
@@ -160,7 +161,7 @@
     .tok b { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
     .bar { height: 9px; border-radius: 99px; background: var(--bg-inset); overflow: hidden; }
     .bar i { display: block; height: 100%; border-radius: 99px; background: var(--line-strong); width: 100%; }
-    .bar.lean i { background: linear-gradient(90deg, var(--accent), #7C3AED); width: 66%; }
+    .bar.lean i { background: linear-gradient(90deg, var(--accent), #14B8A6); width: 66%; }
     .auditline { font-family: var(--mono); font-size: .74rem; color: var(--text-dim); background: var(--bg-soft);
       border: 1px dashed var(--line-strong); border-radius: 9px; padding: 9px 11px; overflow-wrap: anywhere; }
     .auditline .k { color: var(--amber); } .auditline .v { color: var(--green); }
@@ -204,7 +205,7 @@
     /* ---------- sections ---------- */
     section { padding: clamp(64px, 8vw, 104px) 0; }
     section.soft { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .sec-label { font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); font-weight: 700; margin: 0 0 14px; }
+    .sec-label { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--progress-ink); font-weight: 500; margin: 0 0 14px; }
     h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1.1; margin: 0 0 16px; max-width: 22ch; }
     .sec-lede { color: var(--text-dim); max-width: 62ch; margin: 0 0 44px; font-size: 1.06rem; }
     .center { text-align: center; } .center h2, .center .sec-lede { margin-left: auto; margin-right: auto; }
@@ -279,7 +280,7 @@
     .pipe-col .hint { margin: 0 0 14px; font-size: .85rem; color: var(--text-faint); }
     .pipe-col ul, .pipe-col ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
     .pipe-col li { font-size: .9rem; color: var(--text-dim); border: 1px solid var(--line); border-radius: 9px; padding: 9px 12px; background: var(--bg-soft); }
-    .pipe-col.mid { border-color: var(--accent); box-shadow: 0 20px 50px -30px rgba(79,70,229,.45); }
+    .pipe-col.mid { border-color: var(--accent); box-shadow: 0 20px 50px -30px rgba(37,99,235,.45); }
     .stages { counter-reset: st; }
     .stages li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; color: var(--text); background: var(--bg); }
     .stages li::before { counter-increment: st; content: counter(st); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
@@ -290,7 +291,7 @@
       border: 1px solid rgba(21,128,61,.35); border-radius: 99px; padding: 1px 6px; vertical-align: 2px; }
     .wire { position: relative; display: grid; place-items: center; }
     .wire::before { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; height: 2px; background: var(--line-strong); }
-    .wire i { position: absolute; top: calc(50% - 4px); left: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px rgba(79,70,229,.6); }
+    .wire i { position: absolute; top: calc(50% - 4px); left: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px rgba(37,99,235,.6); }
     .wire i:nth-child(2) { background: var(--green); box-shadow: 0 0 10px rgba(21,128,61,.5); }
     @media (prefers-reduced-motion: no-preference) {
       .wire i:nth-child(1) { animation: req 2.6s linear infinite; }
@@ -394,7 +395,7 @@
     .editions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     @media (max-width: 780px) { .editions { grid-template-columns: minmax(0, 1fr); } }
     .edition { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); padding: clamp(22px, 5vw, 30px) clamp(18px, 5vw, 28px); display: flex; flex-direction: column; }
-    .edition.paid { border-color: var(--accent); box-shadow: 0 24px 60px -34px rgba(79,70,229,.5); }
+    .edition.paid { border-color: var(--accent); box-shadow: 0 24px 60px -34px rgba(37,99,235,.5); }
     .edition-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
     .edition h3 { margin: 0; font-family: var(--serif); font-size: 1.6rem; }
     .tag { font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; font-weight: 700; color: var(--text-dim); border: 1px solid var(--line-strong); border-radius: 99px; padding: 3px 10px; }
@@ -437,7 +438,7 @@
     .tour-prog i.now b { animation: prog 5s linear forwards; }
     .tour-body { padding: 22px 24px 8px; min-height: 300px; }
     .slide[hidden], .tour-video[hidden], .tour-steps[hidden] { display: none; }
-    .slide .step { font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+    .slide .step { font-family: var(--mono); font-size: .74rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--progress-ink); }
     .slide h3 { font-family: var(--serif); font-size: 1.7rem; margin: 6px 0 10px; line-height: 1.2; }
     .slide p { color: var(--text-dim); margin: 0 0 16px; }
     .slide pre { margin: 0; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-family: var(--mono); font-size: .8rem; color: var(--text-dim); overflow-x: auto; line-height: 1.6; }
@@ -924,7 +925,7 @@
         <div><h4>Security</h4><ul><li><a href="https://docs.tdb.asvanlabs.com/security/updates/">Advisories</a></li><li><a href="https://docs.tdb.asvanlabs.com/security/audit/">Audit log</a></li><li><a href="#requirements">Requirements</a></li></ul></div>
         <div><h4>Get in touch</h4><ul><li><a href="mailto:hello@tdb.asvanlabs.com">hello@tdb.asvanlabs.com</a></li><li><a href="https://github.com/tdb-project/tdb-community">GitHub</a></li><li><a href="https://marketplace.visualstudio.com/items?itemName=tdb-project.tdb-vscode">VS Code extension</a></li></ul></div>
       </div>
-      <div class="copy"><span>© 2026 The Data-Bridge, by <a href="https://asvanlabs.com/">Asvan Labs</a></span><span>Community edition: AGPLv3 · Enterprise edition: commercial licence</span><span>Page counts by <a href="https://www.goatcounter.com/">GoatCounter</a>: no cookies, no personal data.</span></div>
+      <div class="copy"><span>© 2026 The Data-Bridge, by <a href="https://asvanlabs.com/">Asvan Labs</a> · A JIRA Corp Private Limited company</span><span>Community edition: AGPLv3 · Enterprise edition: commercial licence</span><span>Page counts by <a href="https://www.goatcounter.com/">GoatCounter</a>: no cookies, no personal data.</span></div>
     </div>
   </footer>
 
