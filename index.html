@@ -473,7 +473,7 @@
 
   <div class="announce" id="announce">
     <div class="wrap">
-      <span class="new">New</span>
+      <span class="new">Tested</span>
       <span><span class="long">Tested as a Claude custom connector: sign in from claude.ai and Claude Desktop, every call audited. </span><span class="short">Works as a Claude custom connector. </span><a href="https://docs.tdb.asvanlabs.com/auth/oauth/#connecting-claude-desktop">How to connect →</a></span>
       <button type="button" aria-label="Dismiss announcement" id="announce-close">×</button>
     </div>
@@ -725,7 +725,7 @@
         <h2>What your team would otherwise build — and keep building.</h2>
         <p class="sec-lede">Connecting one agent to one database takes an afternoon. Making it safe enough for production data, and keeping it that way as databases, clients and the MCP spec move, is a standing commitment. This is the part TDB takes off your roadmap.</p>
         <ul class="build">
-          <li><h3>Read-only, in each engine's own SQL</h3><p>A check that reads SQL the way each engine does, read-only sessions at the source, and refusal of over-privileged database roles. We published two security advisories for this layer in 2026; your own version would need the same scrutiny.</p></li>
+          <li><h3>Read-only, in each engine's own SQL</h3><p>A check that reads SQL the way each engine does, read-only sessions at the source, and refusal of over-privileged database roles. Every security update to this layer is published, with what was exposed and what to do; your own version would need the same scrutiny.</p></li>
           <li><h3>An audit log a reviewer accepts</h3><p>Hash-chained entries, refusals and failures included, values in SQL kept out if you choose, verification on demand, retention without deletion, and incremental export to Splunk or S3.</p></li>
           <li><h3>Keeping up with MCP</h3><p>Four protocol revisions served side by side, so an AI client upgrade doesn't break your integration — and the next revision is our job, not yours.</p></li>
           <li><h3>Identity and access</h3><p>Sign-in through your identity provider, SCIM provisioning, API keys with rotation, OAuth 2.1 with PKCE for AI clients, roles, tool scopes and rate limits.</p></li>
@@ -940,12 +940,12 @@
     <div class="tour-steps" id="tour-steps" hidden>
     <div class="tour-prog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
     <div class="tour-body">
-      <div class="slide"><div class="step">Step 1 of 5 · Register</div><h3>Point TDB at the data you already have.</h3><p>One call registers a source under a governed name. Credentials are encrypted; nothing is copied.</p>
+      <div class="slide"><div class="step">Step 1 of 5 · Register</div><h3>Point TDB at the data you already have.</h3><p>One call registers a source under a governed name; nothing is copied. The commercial edition registers databases the same way, with their credentials encrypted.</p>
 <pre>POST /v1/sources
-{"name": "orders", "source_type": "postgres", "connection": {…}}</pre></div>
-      <div class="slide" hidden><div class="step">Step 2 of 5 · Connect</div><h3>Give an agent a key, not a password.</h3><p>Claude, Cursor or VS Code connect to one MCP endpoint. The key decides which tools the agent may use.</p>
+{"name": "orders", "source_type": "csv", "connection": {"file_path": "/data/orders.csv"}}</pre></div>
+      <div class="slide" hidden><div class="step">Step 2 of 5 · Connect</div><h3>Give an agent a key, not a password.</h3><p>Claude, Cursor or VS Code connect to one MCP endpoint with a TDB key, never a database password. In the commercial edition each key also has a role and the tools it may use.</p>
 <pre>https://tdb.example.com/v1/mcp
-Authorization: Bearer tdbk_…   (role: read, tools: query_source)</pre></div>
+Authorization: Bearer &lt;your TDB key&gt;</pre></div>
       <div class="slide" hidden><div class="step">Step 3 of 5 · Govern</div><h3>Every statement is checked before it runs.</h3><p>Read-only is checked the way the database reads SQL, then enforced again by the session. A write is refused — and recorded.</p>
 <pre>DELETE FROM orders …
 → refused: sql_validation_failed (audited)</pre></div>
@@ -953,9 +953,9 @@ Authorization: Bearer tdbk_…   (role: read, tools: query_source)</pre></div>
 <pre>{"columns": ["region", "growth"],
  "rows": [["EMEA", 0.18], ["APAC", 0.11]],
  "lean": {"format": "table"}}</pre></div>
-      <div class="slide" hidden><div class="step">Step 5 of 5 · Audit</div><h3>And you keep the evidence.</h3><p>Each call is chained into a log on your infrastructure, naming the caller and AI client, ready for Splunk or S3.</p>
+      <div class="slide" hidden><div class="step">Step 5 of 5 · Audit</div><h3>And you keep the evidence.</h3><p>Each call is written to a log on your infrastructure, naming the caller and AI client. The commercial edition chains it so an edit is detectable, and exports it to Splunk or S3.</p>
 <pre>{"event": "query", "mcp_client": "claude-code",
- "rows_returned": 2, "seq": 4127, "hash": "e70a…"}</pre></div>
+ "rows_returned": 2}</pre></div>
     </div>
     <div class="tour-foot">
       <button class="btn btn-ghost" type="button" data-prev>Back</button>
